@@ -26,6 +26,10 @@ spec:
     version: "v1"
     kind: "DaemonSet"
     namespace: kube-system
+    labelFilters:
+    - key: app.kubernetes.io/name
+      operation: Equal
+      value: cilium-agent
     script: |
       function evaluate(obj)
         if obj.status ~= nil and obj.status.numberAvailable ~= nil
@@ -41,6 +45,10 @@ spec:
     version: "v1"
     kind: "Deployment"
     namespace: kube-system
+    labelFilters:
+    - key: app.kubernetes.io/name
+      operation: Equal
+      value: cilium-operator
     script: |
       function evaluate(obj)
         if obj.status ~= nil and obj.status.availableReplicas ~= nil
